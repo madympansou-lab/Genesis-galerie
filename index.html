@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Genesis Galerie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ── INTRO ANIMÉE ── -->
+<div class="intro-screen" id="introScreen">
+  <div class="intro-content">
+    <div class="intro-logo">Genesis</div>
+    <div class="intro-bars">
+      <span></span><span></span><span></span>
+      <span></span><span></span>
+    </div>
+    <p class="intro-tag">Chargement de la galerie...</p>
+    <div class="intro-progress">
+      <div class="intro-progress-bar" id="introBar"></div>
+    </div>
+    <p class="intro-percent" id="introPercent">0%</p>
+  </div>
+</div>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ── LIGHTBOX ── -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" onclick="closeLightbox()">[ FERMER ]</button>
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-info">
+        <span class="lightbox-title" id="lightboxTitle"></span>
+        <a id="lightboxDl" href="#" download class="btn-dl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          TÉLÉCHARGER
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODAL LOGIN / REGISTER ── -->
+  <div class="modal" id="authModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeAuthModal()">[ FERMER ]</button>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Connexion</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Inscription</button>
+      </div>
+
+      <!-- Login -->
+      <div class="auth-form" id="formLogin">
+        <div class="contact-field">
+          <label>Nom d'utilisateur</label>
+          <input type="text" id="loginUsername" placeholder="admin">
+        </div>
+        <div class="contact-field">
+          <label>Mot de passe</label>
+          <input type="password" id="loginPassword" placeholder="••••••••">
+        </div>
+        <button class="btn-primary" onclick="handleLogin()">SE CONNECTER</button>
+      </div>
+
+      <!-- Register -->
+      <div class="auth-form hidden" id="formRegister">
+        <div class="contact-field">
+          <label>Nom d'utilisateur</label>
+          <input type="text" id="regUsername" placeholder="monpseudo">
+        </div>
+        <div class="contact-field">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="moi@email.com">
+        </div>
+        <div class="contact-field">
+          <label>Mot de passe</label>
+          <input type="password" id="regPassword" placeholder="8 caractères minimum">
+        </div>
+        <button class="btn-primary" onclick="handleRegister()">CRÉER UN COMPTE</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── NAVIGATION ── -->
+  <nav>
+    <a href="#" class="logo" onclick="showPage('home')">Genesis</a>
+    <ul class="nav-links">
+      <li><a href="#" class="active" id="nav-home"    onclick="showPage('home')">Accueil</a></li>
+      <li><a href="#"               id="nav-gallery"  onclick="showPage('gallery')">Galerie</a></li>
+      <li><a href="#"               id="nav-about"    onclick="showPage('about')">À propos</a></li>
+      <li><a href="#"               id="nav-contact"  onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <div class="nav-auth" id="navAuth">
+      <button class="btn-auth" id="btnAuth" onclick="openAuthModal()">CONNEXION</button>
+      <span class="nav-user hidden" id="navUser"></span>
+      <button class="btn-logout hidden" id="btnLogout" onclick="handleLogout()">DÉCONNEXION</button>
+    </div>
+  </nav>
+
+  <!-- ── PAGE : ACCUEIL ── -->
+  <div class="page active" id="page-home">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <p class="hero-tag">Galerie photographique — 2024</p>
+      <h1 class="hero-title">La <em>lumière</em><br>révèle tout</h1>
+      <p class="hero-sub">Une collection soigneusement sélectionnée. Explorez, admirez, téléchargez librement.</p>
+      <div class="hero-cta">
+        <a href="#" class="btn-primary" onclick="showPage('gallery')">Voir la galerie</a>
+      </div>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        <span>DÉFILER</span>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">01 /</span>
+        <h2 class="section-title">Sélection du moment</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="featured-grid" id="featuredGrid">
+        <div class="photo-card shimmer"></div>
+        <div class="photo-card shimmer"></div>
+        <div class="photo-card shimmer"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── PAGE : GALERIE ── -->
+  <div class="page" id="page-gallery">
+    <section class="section" style="padding-top:7rem">
+      <div class="section-header">
+        <span class="section-num">02 /</span>
+        <h2 class="section-title">Toutes les photos</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <!-- Barre de recherche -->
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Rechercher une photo...">
+        <span id="photoCount"></span>
+      </div>
+
+      <div class="cat-nav" id="catNav"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+  </div>
+
+  <!-- ── PAGE : À PROPOS ── -->
+  <div class="page" id="page-about">
+    <section class="section" style="padding-top:7rem">
+      <div class="section-header">
+        <span class="section-num">03 /</span>
+        <h2 class="section-title">À propos</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-layout">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=600&q=80" alt="Studio">
+        </div>
+        <div class="about-text">
+          <p>Genesis est une galerie photographique dédiée à la beauté du monde capturée à travers l'objectif.</p>
+          <p>Toutes les photographies sont disponibles en haute résolution et peuvent être téléchargées librement.</p>
+          <p>Notre collection couvre l'architecture, la nature, les portraits et les paysages urbains.</p>
+          <div class="stat-row" id="statRow"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── PAGE : CONTACT ── -->
+  <div class="page" id="page-contact">
+    <section class="section" style="padding-top:7rem">
+      <div class="section-header">
+        <span class="section-num">04 /</span>
+        <h2 class="section-title">Contact</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-field">
+            <label>Nom</label>
+            <input type="text" id="inputName" placeholder="Votre nom complet">
+          </div>
+          <div class="contact-field">
+            <label>Email</label>
+            <input type="email" id="inputEmail" placeholder="votre@email.com">
+          </div>
+          <div class="contact-field">
+            <label>Message</label>
+            <textarea rows="5" id="inputMessage" placeholder="Votre message..."></textarea>
+          </div>
+          <button class="btn-primary" id="contactSubmit" style="margin-top:1rem">ENVOYER</button>
+        </div>
+        <div class="contact-info" id="contactInfo"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <a href="#" class="logo" onclick="showPage('home')">Genesis</a>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('gallery')">Galerie</a>
+      <a href="#" onclick="showPage('about')">À propos</a>
+      <a href="#" onclick="showPage('contact')">Contact</a>
+    </div>
+    <p class="footer-copy">© 2024 Genesis Galerie · Tous droits réservés</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
