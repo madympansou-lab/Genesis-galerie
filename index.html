@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- ── INTRO ANIMÉE ── -->
 <div class="intro-screen" id="introScreen">
   <div class="intro-content">
     <div class="intro-logo">Genesis</div>
@@ -28,7 +27,6 @@
   <div class="cursor" id="cursor"></div>
   <div class="cursor-ring" id="cursorRing"></div>
 
-  <!-- ── LIGHTBOX ── -->
   <div class="lightbox" id="lightbox">
     <div class="lightbox-inner">
       <button class="lightbox-close" onclick="closeLightbox()">[ FERMER ]</button>
@@ -45,18 +43,15 @@
     </div>
   </div>
 
-  <!-- ── MODAL LOGIN / REGISTER ── -->
   <div class="modal" id="authModal">
     <div class="modal-box">
       <button class="modal-close" onclick="closeAuthModal()">[ FERMER ]</button>
 
-      <!-- Tabs -->
       <div class="auth-tabs">
         <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Connexion</button>
         <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Inscription</button>
       </div>
 
-      <!-- Login -->
       <div class="auth-form" id="formLogin">
         <div class="contact-field">
           <label>Nom d'utilisateur</label>
@@ -69,7 +64,6 @@
         <button class="btn-primary" onclick="handleLogin()">SE CONNECTER</button>
       </div>
 
-      <!-- Register -->
       <div class="auth-form hidden" id="formRegister">
         <div class="contact-field">
           <label>Nom d'utilisateur</label>
@@ -89,7 +83,6 @@
     </div>
   </div>
 
-  <!-- ── NAVIGATION ── -->
   <nav>
     <a href="#" class="logo" onclick="showPage('home')">Genesis</a>
     <ul class="nav-links">
@@ -105,7 +98,6 @@
     </div>
   </nav>
 
-  <!-- ── PAGE : ACCUEIL ── -->
   <div class="page active" id="page-home">
     <section class="hero">
       <div class="hero-bg"></div>
@@ -134,7 +126,6 @@
     </section>
   </div>
 
-  <!-- ── PAGE : GALERIE ── -->
   <div class="page" id="page-gallery">
     <section class="section" style="padding-top:7rem">
       <div class="section-header">
@@ -143,7 +134,6 @@
         <div class="section-line"></div>
       </div>
 
-      <!-- Barre de recherche -->
       <div class="search-bar">
         <input type="text" id="searchInput" placeholder="Rechercher une photo...">
         <span id="photoCount"></span>
@@ -154,7 +144,6 @@
     </section>
   </div>
 
-  <!-- ── PAGE : À PROPOS ── -->
   <div class="page" id="page-about">
     <section class="section" style="padding-top:7rem">
       <div class="section-header">
@@ -176,7 +165,6 @@
     </section>
   </div>
 
-  <!-- ── PAGE : CONTACT ── -->
   <div class="page" id="page-contact">
     <section class="section" style="padding-top:7rem">
       <div class="section-header">
@@ -205,7 +193,6 @@
     </section>
   </div>
 
-  <!-- ── FOOTER ── -->
   <footer>
     <a href="#" class="logo" onclick="showPage('home')">Genesis</a>
     <div class="footer-links">

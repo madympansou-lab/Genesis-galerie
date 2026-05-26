@@ -1,6 +1,3 @@
-// ─────────────────────────────────────
-// INTRO ANIMÉE
-// ─────────────────────────────────────
 function runIntro() {
   const screen  = document.getElementById("introScreen");
   const bar     = document.getElementById("introBar");
@@ -11,7 +8,6 @@ function runIntro() {
   let progress = 0;
 
   const interval = setInterval(() => {
-    // Vitesse variable pour effet réaliste
     const step = progress < 70 ? 2 : progress < 90 ? 0.8 : 0.3;
     progress = Math.min(progress + step, 100);
 
@@ -28,7 +24,6 @@ function runIntro() {
   }, 30);
 }
 
-// Lancer l'intro immédiatement
 runIntro();
 const API_URL = "http://localhost:3000/api";
 
@@ -72,9 +67,6 @@ const Auth = {
   },
 };
 
-// ─────────────────────────────────────
-// APPELS API
-// ─────────────────────────────────────
 async function apiFetch(url, options = {}) {
   const token = Auth.getToken();
   const res = await fetch(`${API_URL}${url}`, {
@@ -94,9 +86,6 @@ async function apiFetch(url, options = {}) {
   return res.json();
 }
 
-// ─────────────────────────────────────
-// ÉTAT GLOBAL
-// ─────────────────────────────────────
 const State = {
   currentPage:    "home",
   activeFilter:   "Tout",
@@ -104,9 +93,6 @@ const State = {
   lightboxIndex:  0,
 };
 
-// ─────────────────────────────────────
-// CURSEUR
-// ─────────────────────────────────────
 (function initCursor() {
   const cursor = document.getElementById("cursor");
   const ring   = document.getElementById("cursorRing");
@@ -127,9 +113,6 @@ const State = {
   animate();
 })();
 
-// ─────────────────────────────────────
-// NAVIGATION
-// ─────────────────────────────────────
 function showPage(name) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".nav-links a").forEach(a => a.classList.remove("active"));
@@ -145,9 +128,6 @@ function showPage(name) {
   setTimeout(observeCards, 50);
 }
 
-// ─────────────────────────────────────
-// AUTH MODAL
-// ─────────────────────────────────────
 function openAuthModal()  { document.getElementById("authModal").classList.add("open"); }
 function closeAuthModal() { document.getElementById("authModal").classList.remove("open"); }
 
@@ -224,9 +204,6 @@ function updateNavAuth() {
   }
 }
 
-// ─────────────────────────────────────
-// CONSTRUCTION CARTE PHOTO
-// ─────────────────────────────────────
 function buildCard(photo, index, delay = 0) {
   const card = document.createElement("div");
   card.className = "photo-card";
@@ -254,9 +231,6 @@ function buildCard(photo, index, delay = 0) {
   return card;
 }
 
-// ─────────────────────────────────────
-// FEATURED
-// ─────────────────────────────────────
 async function renderFeatured() {
   const grid = document.getElementById("featuredGrid");
   grid.innerHTML = "";
@@ -279,9 +253,6 @@ async function renderFeatured() {
   observeCards();
 }
 
-// ─────────────────────────────────────
-// GALERIE
-// ─────────────────────────────────────
 async function renderCategories() {
   const catNav = document.getElementById("catNav");
   catNav.innerHTML = "";
@@ -337,9 +308,6 @@ async function renderGallery(searchTerm = "") {
   observeCards();
 }
 
-// ─────────────────────────────────────
-// RECHERCHE
-// ─────────────────────────────────────
 function initSearch() {
   const input = document.getElementById("searchInput");
   if (!input) return;
@@ -350,9 +318,6 @@ function initSearch() {
   });
 }
 
-// ─────────────────────────────────────
-// LIGHTBOX
-// ─────────────────────────────────────
 function openLightbox(index) {
   const photos = State.filteredPhotos.length ? State.filteredPhotos : [];
   const photo  = photos[index];
@@ -387,9 +352,6 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft")  lightboxNav(-1);
 });
 
-// ─────────────────────────────────────
-// SCROLL REVEAL
-// ─────────────────────────────────────
 function observeCards() {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -399,9 +361,6 @@ function observeCards() {
   document.querySelectorAll(".photo-card:not(.visible)").forEach(c => observer.observe(c));
 }
 
-// ─────────────────────────────────────
-// TOAST
-// ─────────────────────────────────────
 function showToast(message) {
   const existing = document.getElementById("toast");
   if (existing) existing.remove();
@@ -427,9 +386,6 @@ function showToast(message) {
   }, 2500);
 }
 
-// ─────────────────────────────────────
-// ABOUT + CONTACT
-// ─────────────────────────────────────
 function renderAbout() {
   const statRow = document.getElementById("statRow");
   if (statRow) {
@@ -477,9 +433,6 @@ function initContactForm() {
   });
 }
 
-// ─────────────────────────────────────
-// INIT
-// ─────────────────────────────────────
 async function init() {
   updateNavAuth();
   await renderFeatured();
