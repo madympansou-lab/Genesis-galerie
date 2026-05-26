@@ -1,11 +1,4 @@
-// ============================================================
-//  BASE DE DONNÉES — toutes tes photos sont ici
-//  Pour ajouter une photo : copie un objet {} et modifie-le
-// ============================================================
-
 const DB = {
-
-  // ── Infos du site ──────────────────────────────────────
   site: {
     name:        "Lumière",
     tagline:     "Galerie photographique — 2024",
@@ -15,24 +8,14 @@ const DB = {
     location:    "Paris, France",
   },
 
-  // ── Statistiques (page À propos) ──────────────────────
   stats: [
     { value: "240+", label: "Photos" },
     { value: "12",   label: "Catégories" },
     { value: "∞",    label: "Téléchargements" },
   ],
 
-  // ── Catégories disponibles ────────────────────────────
   categories: ["Nature", "Architecture", "Portrait", "Urbain", "Voyage", "Abstrait"],
 
-  // ── Photos ────────────────────────────────────────────
-  // Chaque photo a :
-  //   id       → identifiant unique (number)
-  //   title    → nom affiché
-  //   cat      → doit correspondre à une valeur de categories[]
-  //   featured → true = apparaît sur la page d'accueil
-  //   url      → image haute résolution (pour téléchargement)
-  //   thumb    → image compressée (pour affichage rapide)
   photos: [
     {
       id: 1,
